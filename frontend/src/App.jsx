@@ -24,10 +24,16 @@ function App() {
 
   // --- FLUJO DE PANTALLAS ---
 
-  // 1. LOGIN INSTITUCIONAL (FONDO VERDE OLIVO)
+  // 1. LOGIN INSTITUCIONAL CON DISEÑO AVANZADO
   if (!restauranteAutenticado) {
     return (
-      <div style={layoutStyles.centered}>
+      <div style={layoutStyles.container}>
+        <img 
+          src="/src/assets/image_f4a0e7.jpg" // Asegúrate de que el nombre coincida con tu archivo
+          alt="Fondo La Cabaña Suiza"
+          style={layoutStyles.backgroundImage}
+        />
+        <div style={layoutStyles.overlay}></div>
         <LoginRestaurante onAuthSuccess={() => setRestauranteAutenticado(true)} />
       </div>
     );
@@ -36,7 +42,7 @@ function App() {
   // 2. MURO DE PIN (EMPLEADOS)
   if (!usuario) {
     return (
-      <div style={layoutStyles.centered}>
+      <div style={layoutStyles.centeredPIN}>
         <LoginPIN onLoginSuccess={alLoguear} />
       </div>
     );
@@ -72,18 +78,11 @@ function App() {
   );
 }
 
-// --- ESTILOS ---
-
 const layoutStyles = {
-  centered: { 
-    height: '100vh', 
-    display: 'flex', 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    // Color verde olivo inspirado en tu imagen
-    background: 'linear-gradient(135deg, #1a3a14 0%, #2d5225 100%)',
-    fontFamily: 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif'
-  }
+  container: { height: '100vh', width: '100vw', position: 'relative', overflow: 'hidden', fontFamily: 'Arial, sans-serif' },
+  backgroundImage: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 1 },
+  overlay: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0, 0, 0, 0.5)', zIndex: 2 },
+  centeredPIN: { height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', backgroundColor: '#f4f7f6', position: 'relative', zIndex: 10 }
 };
 
 const navStyles = {
